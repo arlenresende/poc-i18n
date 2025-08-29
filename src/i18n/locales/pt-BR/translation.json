@@ -1,0 +1,15 @@
+{
+  "title": "Vite + React",
+  "counter": {
+    "button": "contagem é {{count}}",
+    "button_plural": "contagem é {{count}}",
+    "button_0": "nenhuma contagem",
+    "button_1": "apenas uma contagem"
+  },
+  "edit": "Edite <code>{{file}}</code> e salve para testar HMR",
+  "docs": "Clique nos logos do Vite e React para saber mais",
+  "languages": {
+    "portuguese": "Português",
+    "english": "Inglês"
+  }
+}

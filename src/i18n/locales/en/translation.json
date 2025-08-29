@@ -1,0 +1,14 @@
+{
+  "title": "Vite + React",
+  "counter": {
+    "button_zero": "no counts",
+    "button_one": "only one count",
+    "button_other": "count is {{count}}"
+  },
+  "edit": "Edit <code>{{file}}</code> and save to test HMR",
+  "docs": "Click on the Vite and React logos to learn more",
+  "languages": {
+    "portuguese": "Portuguese",
+    "english": "English"
+  }
+}
