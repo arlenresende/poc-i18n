@@ -1,48 +1,34 @@
-import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import { QueryClientProvider } from '@tanstack/react-query'
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+import { Route, Routes, useParams } from 'react-router-dom'
+import { queryClient } from './config/queryClient'
+import { UserList } from './features/api-poc/components/UserList'
+import { UserDetails } from './features/api-poc/components/UserDetails'
+import { OrderList } from './features/api-poc/components/OrderList'
+import { OrderDetails } from './features/api-poc/components/OrderDetails'
+import { Navigation } from './features/api-poc/components/Navigation'
 import './App.css'
-import { useTranslate } from './i18n/translate'
 
 function App() {
-  const [count, setCount] = useState(0)
-  const translate = useTranslate()
   const { lang } = useParams()
 
   return (
-    <>
-      <Link
-        to={`/${lang}`}
-        style={{
-          padding: '0.5rem 1rem',
-          backgroundColor: '#646cff',
-          color: 'white',
-          textDecoration: 'none',
-          borderRadius: '4px',
-          display: 'inline-block',
-          marginBottom: '1rem',
-        }}
-      >
-        {translate('nav.home')}
-      </Link>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <QueryClientProvider client={queryClient} onError={(error) => {
+      console.error('[QueryClientProvider Error]', error);
+    }}>
+      <div className="min-h-screen bg-gray-100">
+        <Navigation />
+        <main className="container mx-auto px-4 py-8">
+          <Routes>
+            <Route path="/" element={<UserList />} />
+            <Route path="/users/:id" element={<UserDetails />} />
+            <Route path="/orders" element={<OrderList />} />
+            <Route path="/orders/:id" element={<OrderDetails />} />
+          </Routes>
+        </main>
       </div>
-      <h1>{translate('title')}</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          {translate('counter.button', { count })}
-        </button>
-        <p>{translate('edit', { file: 'src/App.tsx' })}</p>
-      </div>
-      <p className="read-the-docs">{translate('docs')}</p>
-    </>
+      <ReactQueryDevtools />
+    </QueryClientProvider>
   )
 }
 

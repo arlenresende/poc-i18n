@@ -8,6 +8,31 @@ import { LanguageLayout } from './components/LanguageLayout'
 import { Home } from './pages/Home'
 import { DEFAULT_LANGUAGE } from './i18n/config'
 
+// Start the MSW worker in development
+console.log('[App] Environment:', process.env.NODE_ENV);
+
+if (process.env.NODE_ENV === 'development') {
+  try {
+    console.log('[MSW] Iniciando worker...');
+    const { worker } = await import('./mocks/browser')
+    await worker.start({
+      onUnhandledRequest: (request, print) => {
+        if (request.url.includes('/api')) {
+          print.warning();
+          console.warn('[MSW] Requisição não tratada:', request.url);
+        }
+        return 'bypass';
+      },
+      serviceWorker: {
+        url: '/mockServiceWorker.js',
+      },
+    })
+    console.log('[MSW] Worker iniciado com sucesso!');
+  } catch (error) {
+    console.error('[MSW] Erro ao iniciar worker:', error);
+  }
+}
+
 const router = createBrowserRouter([
   {
     path: '/',
@@ -22,7 +47,7 @@ const router = createBrowserRouter([
         element: <Home />,
       },
       {
-        path: 'app',
+        path: 'app/*',
         element: <App />,
       },
     ],
